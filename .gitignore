@@ -1,0 +1,43 @@
+# Dependencies and build artifacts
+.flutter-sdk/
+.tooling/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+backend/.venv/
+backend/data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Secrets (NEVER commit)
+.env
+backend/.env
+mobile/.env
+*.keystore
+*.jks
+key.properties
+
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/.packages
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/macos/Pods/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/coverage/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+*.iml

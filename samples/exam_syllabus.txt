@@ -1,0 +1,22 @@
+End Semester Examination Syllabus - CSE Sem 5
+Subject: Operating Systems
+  Chapter 1: Processes & Threads
+    - [ ] Process lifecycle and PCB
+    - [ ] CPU scheduling algorithms
+    - [ ] Multithreading models
+  Chapter 2: Synchronization & Deadlocks
+    - [ ] Mutexes and semaphores
+    - [ ] Banker's algorithm
+    - [ ] Deadlock recovery
+Subject: Database Management Systems
+  Chapter 1: Relational Model & SQL
+    - [ ] ER diagrams to relational schema
+    - [ ] Normalization (1NF, 2NF, 3NF, BCNF)
+  Chapter 2: Transactions & Recovery
+    - [ ] ACID properties and serializability
+    - [ ] Two-phase locking protocol
+    - [ ] Write-ahead logging
+Subject: Computer Networks
+  Chapter 1: Transport Layer
+    - [ ] TCP handshake and flow control
+    - [ ] Congestion control (AIMD)

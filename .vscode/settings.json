@@ -1,0 +1,10 @@
+{
+  "dart.flutterSdkPath": ".flutter-sdk",
+  "dart.lineLength": 100,
+  "editor.formatOnSave": true,
+  "python.defaultInterpreterPath": "backend/.venv/Scripts/python.exe",
+  "files.exclude": {
+    ".flutter-sdk": true,
+    ".tooling": true
+  }
+}

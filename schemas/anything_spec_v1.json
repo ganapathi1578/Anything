@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anything.app/schemas/anything_spec_v1.json",
+  "title": "AnythingSpec v1",
+  "description": "Declarative intermediate application specification between AI/local planning and A2UI v1.0 rendering.",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "workspace_id",
+    "title",
+    "collections",
+    "views",
+    "components"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "workspace_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "app_definition_id": {
+      "type": ["string", "null"]
+    },
+    "domain_signature": {
+      "type": "string",
+      "description": "Reusable domain/archetype fingerprint for schema reuse across future inputs."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "icon": {
+      "type": "string",
+      "default": "apps"
+    },
+    "accent_color": {
+      "type": ["string", "null"]
+    },
+    "language": {
+      "type": "string",
+      "default": "en"
+    },
+    "revision_number": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "fields"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "default": "" },
+          "primary_field": { "type": "string" },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "type"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                "label": { "type": "string", "minLength": 1 },
+                "type": {
+                  "enum": [
+                    "string",
+                    "integer",
+                    "decimal",
+                    "currency",
+                    "boolean",
+                    "date",
+                    "datetime",
+                    "duration",
+                    "category",
+                    "reference",
+                    "list",
+                    "object"
+                  ]
+                },
+                "required": { "type": "boolean", "default": false },
+                "currency_code": { "type": "string", "default": "INR" },
+                "options": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "target_collection_id": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "extraction_hints": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "calculations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "operation"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "operation": {
+                  "enum": [
+                    "count",
+                    "sum",
+                    "avg",
+                    "min",
+                    "max",
+                    "completion_ratio",
+                    "balance",
+                    "conflict_count"
+                  ]
+                },
+                "field_id": { "type": ["string", "null"] },
+                "debit_field_id": { "type": ["string", "null"] },
+                "credit_field_id": { "type": ["string", "null"] },
+                "filter": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from_collection_id", "to_collection_id", "relation_type"],
+        "properties": {
+          "id": { "type": "string" },
+          "from_collection_id": { "type": "string" },
+          "to_collection_id": { "type": "string" },
+          "relation_type": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "collection_id", "view_type"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "collection_id": { "type": "string" },
+          "view_type": {
+            "enum": [
+              "list",
+              "table",
+              "schedule",
+              "calendar",
+              "checklist",
+              "chart",
+              "timeline",
+              "cards",
+              "summary"
+            ]
+          },
+          "filters": { "type": "object" },
+          "sort_by": { "type": ["string", "null"] },
+          "sort_desc": { "type": "boolean", "default": false },
+          "group_by": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": {
+            "enum": [
+              "Column",
+              "Row",
+              "Grid",
+              "Card",
+              "Tabs",
+              "Section",
+              "Text",
+              "Heading",
+              "Image",
+              "Badge",
+              "Metric",
+              "SourceReference",
+              "List",
+              "EditableTable",
+              "RecordDetail",
+              "SearchableList",
+              "BarChart",
+              "LineChart",
+              "PieChart",
+              "ProgressIndicator",
+              "Calendar",
+              "WeeklySchedule",
+              "Timeline",
+              "Countdown",
+              "Button",
+              "TextInput",
+              "NumberInput",
+              "DatePicker",
+              "Dropdown",
+              "Checkbox",
+              "Filter",
+              "Checklist",
+              "TaskList",
+              "Reminder",
+              "ProgressTracker",
+              "InsightCard",
+              "ClarificationCard",
+              "SuggestedAction"
+            ]
+          },
+          "title": { "type": ["string", "null"] },
+          "collection_id": { "type": ["string", "null"] },
+          "view_id": { "type": ["string", "null"] },
+          "children": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "props": { "type": "object" },
+          "binding": { "type": "object" },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": {
+                  "enum": [
+                    "create_collection",
+                    "add_record",
+                    "update_record",
+                    "archive_record",
+                    "filter_records",
+                    "sort_records",
+                    "aggregate_values",
+                    "group_records",
+                    "create_view",
+                    "modify_view",
+                    "create_task",
+                    "update_task_status",
+                    "detect_schedule_conflicts",
+                    "find_available_slots",
+                    "link_entities",
+                    "export_csv",
+                    "export_json",
+                    "update_preference",
+                    "merge_workspaces",
+                    "open_source",
+                    "open_comment",
+                    "toggle_check"
+                  ]
+                },
+                "label": { "type": "string" },
+                "params": { "type": "object" }
+              }
+            }
+          },
+          "pinned": { "type": "boolean", "default": false },
+          "hidden": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "trigger", "operations"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "trigger": { "type": "string" },
+          "conditions": { "type": "object" },
+          "operations": { "type": "array", "items": { "type": "object" } },
+          "requires_confirmation": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

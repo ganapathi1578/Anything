@@ -1,0 +1,14 @@
+B.Tech CSE Semester 5 Timetable
+Monday | 09:00 - 10:00 | Data Structures & Algorithms | Room C-204 | Dr. Rao
+Monday | 10:00 - 11:00 | Operating Systems | Room C-201 | Prof. Nair
+Monday | 11:15 - 12:15 | Database Management Systems | Room C-204 | Dr. Sharma
+Monday | 14:00 - 16:00 | DBMS Lab | Lab 3 | Dr. Sharma
+Tuesday | 09:00 - 10:00 | Computer Networks | Room C-105 | Prof. Reddy
+Tuesday | 10:00 - 11:00 | Operating Systems | Room C-201 | Prof. Nair
+Tuesday | 10:30 - 11:30 | Special Seminar: AI Systems | Auditorium | Guest Faculty
+Wednesday | 09:00 - 10:00 | Data Structures & Algorithms | Room C-204 | Dr. Rao
+Wednesday | 11:15 - 12:15 | Machine Learning Basics | Room C-302 | Dr. Iyer
+Thursday | 09:00 - 10:00 | Computer Networks | Room C-105 | Prof. Reddy
+Thursday | 14:00 - 15:00 | Database Management Systems | Room C-204 | Dr. Sharma
+Friday | 10:00 - 11:00 | Machine Learning Basics | Room C-302 | Dr. Iyer
+Friday | 11:15 - 12:15 | Data Structures & Algorithms | Room C-204 | Dr. Rao

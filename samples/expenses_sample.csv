@@ -1,0 +1,7 @@
+date,merchant,category,amount,payment_method
+2026-12-01,Metro Rail Card,Transport,250.00,UPI
+2026-12-03,Campus Bookshop,Education,680.00,Card
+2026-12-07,Cafe Coffee Day,Food,215.50,UPI
+2026-12-10,Jio Mobile Recharge,Utilities,299.00,UPI
+2026-12-14,Swiggy Order,Food,420.00,UPI
+2026-12-18,Apollo Pharmacy,Health,185.00,Cash

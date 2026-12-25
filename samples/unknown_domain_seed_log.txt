@@ -1,0 +1,7 @@
+Community Terrace Garden Seed Exchange Log
+Plot | Crop | Variety | Germination Days | Sun Hours | Status | Keeper
+A1 | Tomato | Pusa Ruby | 7 | 6 | Sprouted | Ananya
+A2 | Coriander | Pant Haritima | 12 | 4 | Seeded | Karthik
+B1 | Okra | Arka Anamika | 8 | 7 | Flowering | Priya
+B2 | Mint | Pudina Local | 10 | 3 | Harvestable | Dev
+C1 | Chili | Guntur Sannam | 14 | 6 | Seeded | Ananya
